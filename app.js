@@ -186,12 +186,16 @@ function buildA4(doc) {
 var currentDoc = null;
 function makePdf(doc, cb) {
   buildA4(doc);
-  var el = $('a4');
-  html2canvas(el, { scale: 2, backgroundColor: '#ffffff', logging: false }).then(function (canvas) {
+  var el = $('a4').cloneNode(true);
+  el.id = 'a4';
+  el.style.position = 'absolute'; el.style.left = '-10000px'; el.style.top = '0'; el.style.transform = 'none'; el.style.width = '794px'; el.style.height = '1123px'; el.style.webkitTextSizeAdjust = 'none';
+  document.body.appendChild(el);
+  html2canvas(el, { scale: 2, width: 794, height: 1123, windowWidth: 1000, backgroundColor: '#ffffff', logging: false }).then(function (canvas) {
+    el.remove();
     var pdf = new jspdf.jsPDF('p', 'mm', 'a4');
     pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297);
     cb(pdf);
-  }).catch(function (err) { document.title = 'PDFFAIL ' + (err && err.message ? err.message : String(err)); toast('حصلت مشكلة في تجهيز الـPDF'); });
+  }).catch(function (err) { el.remove(); document.title = 'PDFFAIL ' + (err && err.message ? err.message : String(err)); toast('حصلت مشكلة في تجهيز الـPDF'); });
 }
 function pdfName(doc) { return (doc.type === 'quotation' ? 'quotation' : 'invoice') + '-' + doc.n + '.pdf'; }
 
