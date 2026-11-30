@@ -1,4 +1,4 @@
-var CACHE = 'smarttech-v1';
+var CACHE = 'smarttech-v2';
 var ASSETS = [
   './',
   'index.html',
