@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a0d10">
+<meta name="mobile-web-app-capable" content="yes">
+<title>سمارت تك - مقايسات وفواتير</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <img src="logo.png" alt="لوجو سمارت تك" class="topbar-logo">
+  <div class="topbar-text">
+    <div class="topbar-name">سمارت تك - الإسماعيلية</div>
+    <div class="topbar-sub">مقايسات وفواتير</div>
+  </div>
+  <button id="installBtn" class="btn btn-ghost" hidden>تثبيت</button>
+</header>
+
+<nav class="tabs">
+  <button class="tab is-active" data-view="new">مستند جديد</button>
+  <button class="tab" data-view="saved">المحفوظة <span id="savedCount"></span></button>
+  <button class="tab" data-view="settings">إعدادات</button>
+</nav>
+
+<main>
+  <section id="view-new">
+    <div class="card">
+      <div class="seg" id="typeSeg">
+        <button data-type="quotation" class="is-active">عرض سعر</button>
+        <button data-type="invoice">فاتورة بيع</button>
+      </div>
+      <div class="meta-line"><span id="docNumLabel"></span> • <span id="docDateLabel"></span></div>
+      <label>اسم العميل<input id="fClient" autocomplete="off"></label>
+      <label>تليفون العميل<input id="fPhone" inputmode="tel" autocomplete="off"></label>
+      <label>الموضوع<input id="fSubject" autocomplete="off"></label>
+    </div>
+
+    <div class="card">
+      <h2>البنود</h2>
+      <div id="items"></div>
+      <button id="addItem" class="btn btn-secondary">+ إضافة بند</button>
+    </div>
+
+    <div class="card">
+      <label>الخصم (جنيه)<input id="fDiscount" inputmode="decimal"></label>
+      <label>الضريبة %<input id="fTax" inputmode="decimal"></label>
+      <label>شروط أو ملاحظات<textarea id="fTerms" rows="2"></textarea></label>
+      <div class="totals">
+        <div class="trow"><span>الإجمالي</span><span id="tSub">0 جنيه</span></div>
+        <div class="trow" id="tDiscRow" hidden><span>الخصم</span><span id="tDisc"></span></div>
+        <div class="trow" id="tTaxRow" hidden><span>الضريبة</span><span id="tTax"></span></div>
+        <div class="trow tgrand"><span>الإجمالي النهائي</span><span id="tTotal">0 جنيه</span></div>
+      </div>
+      <div id="formError" class="error" hidden></div>
+      <div class="btn-row">
+        <button id="saveBtn" class="btn btn-primary">حفظ</button>
+        <button id="previewBtn" class="btn btn-secondary">معاينة وPDF</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-saved" hidden>
+    <div id="savedList"></div>
+    <p id="savedEmpty" class="empty">لسه مفيش مستندات محفوظة. اعمل أول عرض سعر أو فاتورة من تبويب "مستند جديد".</p>
+  </section>
+
+  <section id="view-settings" hidden>
+    <div class="card">
+      <h2>بيانات الشركة</h2>
+      <label>اسم الشركة<input id="sCompany"></label>
+      <label>الاسم في التوقيع<input id="sOwner"></label>
+      <label>التليفونات<input id="sPhones"></label>
+      <label>العنوان<input id="sCity"></label>
+      <label>النشاط<input id="sLine"></label>
+      <label>الضريبة الافتراضية %<input id="sTax" inputmode="decimal"></label>
+      <button id="saveSettings" class="btn btn-primary">حفظ البيانات</button>
+    </div>
+    <div class="card">
+      <h2>نسخة احتياطية</h2>
+      <p class="hint">المستندات بتتحفظ على الموبايل ده بس. نزّل نسخة احتياطية كل فترة، ورجّعها على أي موبايل.</p>
+      <div class="btn-row">
+        <button id="exportBtn" class="btn btn-secondary">تنزيل نسخة احتياطية</button>
+        <button id="importBtn" class="btn btn-secondary">استرجاع نسخة</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+    </div>
+    <div class="card">
+      <h2>مسح كل البيانات</h2>
+      <button id="wipeBtn" class="btn btn-danger">مسح كل المستندات والإعدادات</button>
+    </div>
+  </section>
+</main>
+
+<div id="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-actions">
+      <button id="sharePdfBtn" class="btn btn-primary">مشاركة PDF</button>
+      <button id="downloadPdfBtn" class="btn btn-secondary">تنزيل PDF</button>
+      <button id="copyTextBtn" class="btn btn-secondary">نسخ نص</button>
+      <button id="closeModal" class="btn btn-ghost">إغلاق</button>
+    </div>
+    <div class="a4-scroll"><div class="a4-scale" id="a4Scale"><div id="a4"></div></div></div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="logo-data.js"></script>
+<script src="html2canvas.min.js"></script>
+<script src="jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
